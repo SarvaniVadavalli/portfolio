@@ -1,0 +1,124 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--text);
+  transition:
+    background-color 300ms ease,
+    color 300ms ease,
+    border-color 300ms ease;
+}
+
+body {
+  position: relative;
+  overflow-x: hidden;
+  background-color: transparent;
+  color: var(--text);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  transition:
+    color 300ms ease,
+    border-color 300ms ease;
+}
+
+/* Static subtle film grain behind all content */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.04;
+  background-repeat: repeat;
+  background-size: 180px 180px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+.dark body::before {
+  opacity: 0.035;
+}
+
+/* Static radial glow centred above the hero, fading to --bg */
+body::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100vw, 1120px);
+  height: 420px;
+  z-index: -2;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 62% 56% at 50% 0%,
+    color-mix(in srgb, var(--accent-soft) 55%, transparent) 0%,
+    transparent 72%
+  );
+}
+
+::selection {
+  background-color: var(--accent-soft);
+  color: var(--text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (pointer: fine) and (hover: hover) {
+  html.custom-cursor-ready,
+  html.custom-cursor-ready *,
+  html.custom-cursor-ready *::before,
+  html.custom-cursor-ready *::after {
+    cursor: none !important;
+  }
+
+  html.custom-cursor-ready
+    input:not([type="button"]):not([type="submit"]):not([type="reset"]):not(
+      [type="checkbox"]
+    ):not([type="radio"]):not([type="range"]),
+  html.custom-cursor-ready textarea,
+  html.custom-cursor-ready [contenteditable="true"],
+  html.custom-cursor-ready [contenteditable=""] {
+    cursor: text !important;
+  }
+}
+
+/* View Transitions API crossfade for theme toggle */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 300ms;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+    transition: none;
+  }
+
+  body {
+    transition: none;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0ms;
+  }
+}
