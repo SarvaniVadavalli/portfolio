@@ -25,17 +25,28 @@ export function PhotoFrame({ src, alt }: PhotoFrameProps) {
       transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.45, ease }}
       className="w-full max-w-[320px] md:ml-auto"
     >
-      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg border border-border bg-surface">
+      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-bg">
         {hasPhoto && src ? (
-          <Image
-            src={src}
-            alt={alt}
-            fill
-            priority
-            sizes="(max-width: 768px) 320px, 320px"
-            onError={() => setFailedSrc(src)}
-            className="object-cover object-[53%_center]"
-          />
+          <>
+            <Image
+              src={src}
+              alt={alt}
+              fill
+              priority
+              quality={95}
+              sizes="(max-width: 768px) 480px, 480px"
+              onError={() => setFailedSrc(src)}
+              className="object-cover object-center"
+            />
+            <span
+              aria-hidden="true"
+              style={{
+                background:
+                  "radial-gradient(ellipse 92% 92% at 50% 48%, transparent 66%, var(--bg) 100%)",
+              }}
+              className="pointer-events-none absolute inset-0 rounded-2xl"
+            />
+          </>
         ) : (
           <div className="flex h-full w-full items-center justify-center p-6 text-center">
             <span className="font-mono text-[12px] font-medium text-muted">
