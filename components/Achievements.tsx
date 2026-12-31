@@ -61,7 +61,7 @@ export function Achievements() {
                   aria-hidden="true"
                 />
                 <div className="flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-3">
-                  <h3 className="font-sans text-[16px] font-semibold tracking-[-0.01em] text-text sm:text-[17px]">
+                  <h3 className="font-display text-[16px] font-semibold tracking-[-0.01em] text-text sm:text-[17px]">
                     {item.title}
                   </h3>
                   {hasIssuer && (

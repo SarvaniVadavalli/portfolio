@@ -39,9 +39,9 @@ interface PaletteColors {
 function readThemeColors(): PaletteColors {
   const styles = getComputedStyle(document.documentElement);
   return {
-    accent: styles.getPropertyValue("--accent").trim() || "#2dd4bf",
-    border: styles.getPropertyValue("--border").trim() || "#262626",
-    muted: styles.getPropertyValue("--muted").trim() || "#8f8f8f",
+    accent: styles.getPropertyValue("--accent").trim() || "#4f6b4c",
+    border: styles.getPropertyValue("--border").trim() || "#e1e6db",
+    muted: styles.getPropertyValue("--muted").trim() || "#56665a",
   };
 }
 
@@ -108,9 +108,9 @@ export function GameRail() {
   const railRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const colorsRef = useRef<PaletteColors>({
-    accent: "#2dd4bf",
-    border: "#262626",
-    muted: "#8f8f8f",
+    accent: "#4f6b4c",
+    border: "#e1e6db",
+    muted: "#56665a",
   });
   const bestRef = useRef(0);
   const hasShownHintRef = useRef(false);

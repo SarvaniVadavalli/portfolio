@@ -115,7 +115,7 @@ export function ProjectRow({
         </p>
 
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <h3 className="font-sans text-[19px] font-semibold tracking-[-0.02em] text-text sm:text-[21px]">
+          <h3 className="font-display text-[19px] font-semibold tracking-[-0.02em] text-text sm:text-[21px]">
             <button
               type="button"
               aria-expanded={isOpen}

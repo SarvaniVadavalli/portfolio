@@ -1,11 +1,9 @@
 "use client";
 
-import { useRef } from "react";
 import { useReducedMotion } from "framer-motion";
 import * as m from "framer-motion/m";
 import { FileText, Mail } from "lucide-react";
 import { profile } from "@/data/profile";
-import { HeroSpotlight } from "./HeroSpotlight";
 import { PhotoFrame } from "./PhotoFrame";
 import { TypedPrompt } from "./TypedPrompt";
 
@@ -13,7 +11,6 @@ const ease = [0.2, 0.7, 0.2, 1] as const;
 
 export function Hero() {
   const shouldReduceMotion = useReducedMotion();
-  const sectionRef = useRef<HTMLElement>(null);
 
   const headingWords = profile.heading.split(" ");
   const underlineDelay = (headingWords.length - 1) * 0.06 + 0.35;
@@ -54,13 +51,10 @@ export function Hero() {
 
   return (
     <section
-      ref={sectionRef}
       id="whoami"
       aria-label="Introduction"
       className="relative py-16 md:py-24"
     >
-      <HeroSpotlight containerRef={sectionRef} />
-
       <div className="relative z-10 grid grid-cols-1 items-start gap-10 md:grid-cols-[1.35fr_0.9fr] md:gap-12">
         {/* Left column */}
         <div className="flex flex-col">
@@ -68,7 +62,7 @@ export function Hero() {
 
           <h1
             aria-label={profile.heading}
-            className="mt-5 text-[40px] font-semibold leading-[1.05] tracking-[-0.03em] text-text sm:text-[64px]"
+            className="mt-5 font-display text-[40px] font-semibold leading-[1.05] tracking-[-0.03em] text-text sm:text-[64px]"
           >
             {headingWords.map((word, index) => {
               const isName = word.startsWith(profile.shortName);
@@ -114,7 +108,7 @@ export function Hero() {
             initial="hidden"
             animate="visible"
             variants={textTransformVariants}
-            className="mt-4 font-mono text-[16px] font-medium leading-snug text-text sm:text-[18px]"
+            className="mt-4 font-sans text-[16px] font-medium leading-snug text-text sm:text-[18px]"
           >
             {profile.role}
           </m.p>
@@ -124,7 +118,7 @@ export function Hero() {
             initial="hidden"
             animate="visible"
             variants={textTransformVariants}
-            className="mt-4 max-w-[60ch] font-mono text-[14px] font-normal leading-[1.7] text-muted sm:text-[15px]"
+            className="mt-4 max-w-[60ch] font-sans text-[14px] font-normal leading-[1.7] text-muted sm:text-[15px]"
           >
             {profile.intro}
           </m.p>
@@ -141,9 +135,9 @@ export function Hero() {
                 href={profile.links.resume}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-10 items-center gap-2 rounded-md border border-accent bg-accent-soft px-4 font-mono text-[13px] font-medium text-text transition-colors duration-200 hover:border-accent"
+                className="inline-flex h-10 items-center gap-2 rounded-md border border-accent-fill bg-accent-fill px-4 font-mono text-[13px] font-medium text-on-accent transition-colors duration-200 hover:border-accent"
               >
-                <FileText className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                <FileText className="h-3.5 w-3.5 text-on-accent" aria-hidden="true" />
                 Resume
               </a>
             ) : (

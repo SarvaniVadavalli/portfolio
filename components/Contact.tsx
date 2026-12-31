@@ -171,7 +171,7 @@ export function Contact() {
           <h2
             id="contact-heading"
             aria-label={contactCopy.heading}
-            className="font-sans text-[28px] font-semibold leading-[1.15] tracking-[-0.025em] text-text sm:text-[36px]"
+            className="font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.025em] text-text sm:text-[36px]"
           >
             {headingWords.map((word, idx) => (
               <m.span
